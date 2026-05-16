@@ -1,0 +1,150 @@
+{
+  "projet": {
+    "etablissement": "EMSI",
+    "cadre": "Projet de Fin d’Année (PFA)",
+    "annee_universitaire": "2025–2026",
+    "titre": "Conception et développement d’un système web de gestion des achats et approvisionnements",
+    "nature_document": "Cahier des charges fonctionnel et technique",
+    "domaine": "Systèmes d’information / Génie logiciel / Web"
+  },
+  "contexte_general": "Mise en place d’un système web centralisé pour structurer le cycle d’achat depuis l’expression du besoin jusqu’à la réception des articles, améliorant la traçabilité, la coordination et la qualité des données décisionnelles.",
+  "problematique": [
+    "Difficulté à formaliser et suivre les demandes d’achat",
+    "Retards dans les circuits de validation",
+    "Manque de centralisation des fournisseurs et de leurs offres",
+    "Faible visibilité sur les commandes en cours",
+    "Insuffisance de traçabilité des réceptions",
+    "Risque de rupture de stock ou de surstock",
+    "Production difficile de rapports fiables pour le pilotage"
+  ],
+  "objectifs": {
+    "general": "Développer un système web permettant de gérer, suivre et optimiser les achats et approvisionnements d’une organisation à travers une plateforme centralisée, traçable et évolutive.",
+    "specifiques": [
+      "Gérer les utilisateurs, les rôles et les droits d’accès",
+      "Gérer le référentiel des articles, catégories et unités",
+      "Gérer le référentiel des fournisseurs",
+      "Enregistrer les demandes d’achat et suivre leur état",
+      "Mettre en œuvre un circuit de validation",
+      "Lancer des consultations fournisseurs et comparer les offres",
+      "Générer et suivre les bons de commande",
+      "Enregistrer les réceptions partielles ou totales",
+      "Mettre à jour les niveaux de stock et les mouvements associés",
+      "Déclencher des alertes de réapprovisionnement",
+      "Fournir des tableaux de bord, statistiques et états de synthèse"
+    ]
+  },
+  "perimetre": {
+    "inclus": [
+      "Gestion des comptes utilisateurs",
+      "Gestion des rôles et habilitations",
+      "Gestion des fournisseurs",
+      "Gestion des articles et catégories",
+      "Gestion des demandes d’achat",
+      "Gestion des validations",
+      "Gestion des consultations et devis",
+      "Gestion des bons de commande",
+      "Gestion des réceptions",
+      "Gestion du stock et des alertes",
+      "Gestion des tableaux de bord et rapports"
+    ],
+    "exclu": [
+      "Intégration comptable ou bancaire réelle",
+      "Paiement électronique",
+      "EDI fournisseur",
+      "ERP complet",
+      "Application mobile native",
+      "Algorithmes d’IA avancés obligatoires"
+    ]
+  },
+  "acteurs": [
+    {
+      "nom": "Administrateur",
+      "role": "Paramétrage",
+      "responsabilites": "Gestion des comptes, rôles, paramètres et sécurité globale"
+    },
+    {
+      "nom": "Demandeur",
+      "role": "Expression du besoin",
+      "responsabilites": "Création des demandes d’achat et suivi de leur traitement"
+    },
+    {
+      "nom": "Validateur",
+      "role": "Contrôle hiérarchique",
+      "responsabilites": "Approbation ou rejet des demandes et commandes selon les règles"
+    },
+    {
+      "nom": "Acheteur",
+      "role": "Pilotage des achats",
+      "responsabilites": "Consultation fournisseurs, analyse des offres et émission des commandes"
+    },
+    {
+      "nom": "Responsable stock / magasinier",
+      "role": "Suivi des approvisionnements",
+      "responsabilites": "Réception, mise à jour du stock, contrôle des écarts"
+    },
+    {
+      "nom": "Direction / responsable métier",
+      "role": "Aide à la décision",
+      "responsabilites": "Consultation des indicateurs, tableaux de bord et historiques"
+    }
+  ],
+  "besoins_fonctionnels": {
+    "gestion_utilisateurs": "Création/modification de compte, authentification, rôles et accès.",
+    "gestion_fournisseurs": "Ajout, modification, consultation, archivage, suivi des commandes.",
+    "gestion_articles": "Création, association aux fournisseurs, consultation du stock.",
+    "gestion_demandes_achat": "Création, justification, priorité, suivi de l'état.",
+    "gestion_validations": "Validation/rejet, commentaires, journalisation, notifications.",
+    "gestion_consultations_devis": "Sélection fournisseurs, enregistrement propositions, comparaison, sélection.",
+    "gestion_commandes": "Génération de bon avec numéro unique, association fournisseur, suivi états.",
+    "gestion_receptions": "Enregistrement total/partiel, détection écarts, mise à jour stock.",
+    "gestion_stocks": "Consultation, seuils critiques, alertes, suivi des mouvements.",
+    "reporting": "Tableaux de bord (demandes, commandes, dépenses, articles, alertes)."
+  },
+  "regles_de_gestion": [
+    "Une demande d’achat ne peut être transformée en commande que si elle a été validée.",
+    "Une commande ne peut être clôturée que lorsque toutes ses lignes ont été réceptionnées ou annulées.",
+    "Une réception ne peut être enregistrée que pour une commande approuvée ou envoyée.",
+    "Le stock n’est mis à jour qu’après validation effective de la réception.",
+    "Chaque action sensible doit être historisée dans un journal d’audit.",
+    "Les utilisateurs ne peuvent accéder qu’aux fonctionnalités autorisées par leur rôle.",
+    "Une alerte de réapprovisionnement doit être déclenchée lorsque le stock atteint ou passe sous le seuil défini."
+  ],
+  "exigences_non_fonctionnelles": {
+    "securite": ["Authentification obligatoire", "Contrôle d’accès par rôle", "Chiffrement", "Journalisation"],
+    "performance": ["Temps de réponse satisfaisant", "Recherche/filtrage rapides", "Pagination"],
+    "ergonomie": ["Interface claire et intuitive", "Navigation simple", "Messages d'erreur"],
+    "fiabilite_maintenabilite": ["Code modulaire", "Gestion des erreurs", "Documentation", "Git"]
+  },
+  "donnees_principales": [
+    "Utilisateur", "Rôle", "Fournisseur", "Catégorie", "Article",
+    "DemandeAchat", "LigneDemande", "CommandeAchat", "LigneCommande",
+    "Réception", "LigneRéception", "MouvementStock", "Notification", "JournalAudit"
+  ],
+  "architecture_recommandee": {
+    "frontend": "React.js ou HTML/CSS/Bootstrap/JavaScript",
+    "backend": "Spring Boot (Java) ou Laravel / Django",
+    "base_de_donnees": "MySQL ou PostgreSQL",
+    "outils": "Git, GitHub, Postman, StarUML, draw.io"
+  },
+  "cas_utilisation_majeurs": [
+    "Créer une demande d’achat", "Valider ou rejeter une demande", "Consulter des fournisseurs",
+    "Sélectionner une offre", "Émettre un bon de commande", "Enregistrer une réception",
+    "Mettre à jour le stock", "Consulter le tableau de bord", "Gérer les fournisseurs et les articles",
+    "Suivre les alertes de réapprovisionnement"
+  ],
+  "livrables_attendus": [
+    "Cahier des charges finalisé", "Diagrammes UML", "Schéma relationnel DB",
+    "Maquettes", "Code source", "Jeu d’essai", "Manuel utilisateur",
+    "Rapport final PFA", "Support de soutenance"
+  ],
+  "planning_indicatif": [
+    {"semaine": 1, "phase": "Cadrage, compréhension du besoin"},
+    {"semaine": 2, "phase": "Analyse fonctionnelle et règles de gestion"},
+    {"semaine": 3, "phase": "Modélisation UML et conception BD"},
+    {"semaine": 4, "phase": "Conception des interfaces et architecture technique"},
+    {"semaine": 5, "phase": "Développement du noyau administratif"},
+    {"semaine": 6, "phase": "Développement du flux métier"},
+    {"semaine": 7, "phase": "Tableaux de bord, alertes, tests"},
+    {"semaine": 8, "phase": "Finalisation, documentation, préparation de soutenance"}
+  ]
+}
